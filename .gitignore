@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+config.local.json
+*.local.*
+dados/
+*.log
+__pycache__/
+dist/
+build/
+.DS_Store
+Thumbs.db

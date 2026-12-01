@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Gestor de Posts</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <img class="brand-mark" src="icon.svg" alt="">
+      <div><b class="brand-name">Gestor de Posts</b><small class="brand-sub">Instagram · TikTok</small></div>
+    </div>
+    <nav class="nav">
+      <a href="#producao" data-view="producao"><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Em produção <span class="badge-count" id="nProd" hidden>0</span></a>
+      <a href="#aprovacao" data-view="aprovacao"><svg class="i" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Aprovação <span class="badge-count" id="nPend" hidden>0</span></a>
+      <a href="#prontos" data-view="prontos"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Prontos <span class="badge-count" id="nProntos" hidden>0</span></a>
+      <a href="#calendario" data-view="calendario"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário</a>
+      <a href="#biblioteca" data-view="biblioteca"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h6l2 2h8v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>Biblioteca</a>
+      <a href="#anuncios" data-view="anuncios"><svg class="i" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Anúncios <span class="badge-count" id="nAds" hidden>0</span></a>
+      <a href="#ajustes" data-view="ajustes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</a>
+    </nav>
+    <div class="side-foot">
+      <div class="conn" id="conn"><span class="dot off"></span><div><b>Zernio</b><small>verificando…</small></div></div>
+      <button class="ghost" id="tema" title="Alternar tema">Aparência clara/escura</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- PENDÊNCIAS DO DONO (topo de todas as abas) -->
+    <div class="pend-faixa" id="pendencias" hidden></div>
+
+    <!-- EM PRODUÇÃO (ideia / falta material) -->
+    <section data-sec="producao" hidden>
+      <header class="top">
+        <div><h1>Em produção</h1><p class="sub">Ideias e posts que ainda dependem de material. Nada daqui vai para o Zernio.</p></div>
+        <div class="row"><button class="btn brand" id="prodNova">+ Nova ideia</button><button class="btn icon" id="prodRecarregar" aria-label="Atualizar">↻</button></div>
+      </header>
+      <div class="tabs" id="prodFiltro"><button data-pf="tudo" class="on">Tudo</button><button data-pf="eu">Depende de mim</button><button data-pf="agentes">Agentes</button></div>
+      <div class="quadro" id="quadro"></div>
+    </section>
+
+    <!-- APROVAÇÃO -->
+    <section data-sec="aprovacao">
+      <header class="top">
+        <div><h1>Aprovação</h1><p class="sub">O que os agentes deixaram no Zernio esperando o seu ok.</p></div>
+        <button class="btn" data-recarregar>↻ Atualizar</button>
+      </header>
+      <div class="tabs tabs-rede" id="abasRede">
+        <button data-r="geral" class="on">Geral <i id="rGeral">0</i></button>
+        <button data-r="instagram">Instagram <i id="rIg">0</i></button>
+        <button data-r="tiktok">TikTok <i id="rTt">0</i></button>
+      </div>
+      <div class="tabs" id="abasAprov">
+        <button data-f="pendente" class="on">Pendentes <i id="cPend">0</i></button>
+        <button data-f="scheduled">Agendados <i id="cAg">0</i></button>
+        <button data-f="recusado">Recusados <i id="cRec">0</i></button>
+        <button data-f="published">Publicados <i id="cPub">0</i></button>
+        <button data-f="failed">Com erro <i id="cErr">0</i></button>
+      </div>
+      <div id="listaAprov" class="cards"></div>
+    </section>
+
+    <!-- PRONTOS (sem data) -->
+    <section data-sec="prontos" hidden>
+      <header class="top">
+        <div><h1>Prontos</h1><p class="sub">Posts finalizados, ainda sem data. Nada daqui vai para o Zernio até você clicar em Aprovar ou Mandar pra Aprovação.</p></div>
+        <button class="btn" id="prontosRecarregar">↻ Atualizar</button>
+      </header>
+      <div id="listaProntos" class="cards"></div>
+    </section>
+
+    <!-- CALENDÁRIO -->
+    <section data-sec="calendario" hidden>
+      <header class="top">
+        <div><h1 id="calTitulo">Calendário</h1><p class="sub">Tudo que está no Zernio no mês. Publicados de dias anteriores ficam em Aprovação › Publicados.</p></div>
+        <div class="row">
+          <button class="btn icon" id="calAnt" aria-label="Mês anterior">‹</button><button class="btn" id="calHoje">Hoje</button><button class="btn icon" id="calProx" aria-label="Próximo mês">›</button>
+        </div>
+      </header>
+      <div class="legenda-cores">
+        <span><i class="st-pendente"></i>Pendente</span><span><i class="st-scheduled"></i>Agendado</span>
+        <span><i class="st-published"></i>Publicado</span><span><i class="st-recusado"></i>Recusado</span><span><i class="st-failed"></i>Erro</span>
+      </div>
+      <div class="cal" id="cal"></div>
+    </section>
+
+    <!-- BIBLIOTECA -->
+    <section data-sec="biblioteca" hidden>
+      <header class="top">
+        <div><h1>Biblioteca</h1><p class="sub">Carrosséis, PDFs e textos que os agentes geram nas suas pastas.</p></div>
+        <div class="row"><input id="busca" type="search" placeholder="Buscar…"><button class="btn icon" data-recarregar aria-label="Atualizar">↻</button></div>
+      </header>
+      <div class="tabs" id="abasBib">
+        <button data-b="todos" class="on">Tudo</button><button data-b="projeto">Carrosséis</button><button data-b="pdf">PDFs</button><button data-b="texto">Textos</button>
+      </div>
+      <div id="listaBib" class="bib"></div>
+    </section>
+
+    <!-- ANÚNCIOS -->
+    <section data-sec="anuncios" hidden>
+      <header class="top">
+        <div><h1>Anúncios</h1><p class="sub" id="adsSub">Relatório do agente de tráfego (Meta Ads).</p></div>
+        <button class="btn" id="adsRecarregar">↻ Atualizar</button>
+      </header>
+      <div id="adsCorpo"></div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section data-sec="ajustes" hidden>
+      <header class="top"><div><h1>Ajustes</h1><p class="sub">Conexão com o Zernio e pastas da biblioteca.</p></div></header>
+      <div class="panel">
+        <h3>Chave da API do Zernio</h3>
+        <p class="sub">Crie em zernio.com → Dashboard → API Keys e cole aqui. Fica só neste PC (config.local.json).</p>
+        <div class="row"><input id="chave" type="password" placeholder="cole a chave aqui" autocomplete="off"><button class="btn brand" id="salvarChave">Salvar</button></div>
+        <p id="contasInfo" class="sub"></p>
+      </div>
+      <div class="panel">
+        <h3>Horário padrão ao aprovar</h3>
+        <div class="row"><input id="horario" type="time"><button class="btn" id="salvarHorario">Salvar</button></div>
+      </div>
+      <div class="panel">
+        <h3>Pastas da biblioteca</h3>
+        <div id="pastas"></div>
+        <div class="row"><input id="novaNome" placeholder="Nome"><input id="novaCaminho" placeholder="C:\Users\...\pasta" style="flex:2"><button class="btn" id="addPasta">Adicionar</button></div>
+      </div>
+      <div class="panel"><button class="btn bad" id="encerrar">Encerrar o servidor</button></div>
+    </section>
+  </main>
+</div>
+
+<!-- modal -->
+<div class="modal" id="modal" hidden><div class="modal-box"><button class="x" data-fechar>×</button><div id="modalCorpo"></div></div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

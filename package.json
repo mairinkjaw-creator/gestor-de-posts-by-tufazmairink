@@ -1,0 +1,12 @@
+{
+  "name": "gestor-de-posts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Painel local para aprovar posts do Instagram/TikTok via Zernio, biblioteca de carrosséis e calendário.",
+  "main": "server.js",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node tests/espelho-tiktok.test.js && node tests/prontos-aprovar.test.js && node tests/anuncios-mensal.test.js"
+  }
+}
